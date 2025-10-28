@@ -1,0 +1,22 @@
+{
+  "timestamp": "2025-10-27T14:45:34.401610",
+  "system_status": {
+    "is_monitoring": true,
+    "uptime": "0h 0m",
+    "packet_count": 73,
+    "threat_count": 0,
+    "anomaly_count": 1,
+    "security_score": 93.22265567666165
+  },
+  "threats_detected": [],
+  "system_logs": [
+    {
+      "timestamp": "14:45:18",
+      "message": "\ud83d\udd04 All systems reset"
+    },
+    {
+      "timestamp": "14:45:32",
+      "message": "\ud83d\udee1\ufe0f Defense system activated"
+    }
+  ]
+}

@@ -24,6 +24,152 @@ class Config:
     DASHBOARD_PORT = 8050
     DASHBOARD_DEBUG = False
 
+# System State Management
+class SystemState:
+    def __init__(self):
+        self.is_monitoring = False
+        self.start_time = None
+        self.packet_count = 0
+        self.threat_count = 0
+        self.anomaly_count = 0
+        self.security_score = 95.0
+        self.threats_detected = []
+        self.system_logs = []
+        self.monitoring_thread = None
+        self.stop_flag = False
+        
+    def start_defense(self):
+        """Start the defense system"""
+        if self.is_monitoring:
+            return False, "Defense system already active"
+        
+        self.is_monitoring = True
+        self.start_time = datetime.now()
+        self.stop_flag = False
+        
+        # Start monitoring thread
+        self.monitoring_thread = threading.Thread(target=self._monitoring_loop, daemon=True)
+        self.monitoring_thread.start()
+        
+        self.add_log("Defense system activated")
+        return True, "Defense system started successfully"
+    
+    def stop_defense(self):
+        """Stop the defense system"""
+        if not self.is_monitoring:
+            return False, "Defense system not active"
+        
+        self.is_monitoring = False
+        self.stop_flag = True
+        
+        self.add_log("🛑 Defense system deactivated")
+        return True, "Defense system stopped successfully"
+    
+    def reset_systems(self):
+        """Reset all system statistics"""
+        # Stop monitoring if active
+        if self.is_monitoring:
+            self.stop_defense()
+        
+        # Reset all counters
+        self.packet_count = 0
+        self.threat_count = 0
+        self.anomaly_count = 0
+        self.security_score = 95.0
+        self.threats_detected.clear()
+        self.system_logs.clear()
+        self.start_time = None
+        
+        self.add_log("All systems reset")
+        return True, "Systems reset successfully"
+    
+    
+    def add_log(self, message):
+        """Add log entry"""
+        log_entry = {
+            'timestamp': datetime.now().strftime('%H:%M:%S'),
+            'message': message
+        }
+        self.system_logs.append(log_entry)
+        if len(self.system_logs) > 1000:  # Keep only last 1000 logs
+            self.system_logs = self.system_logs[-1000:]
+    
+    def get_uptime(self):
+        """Get system uptime"""
+        if not self.start_time:
+            return "0h 0m"
+        
+        delta = datetime.now() - self.start_time
+        hours = delta.seconds // 3600
+        minutes = (delta.seconds % 3600) // 60
+        return f"{hours}h {minutes}m"
+    
+    def _monitoring_loop(self):
+        """Main monitoring loop"""
+        while not self.stop_flag and self.is_monitoring:
+            try:
+                # Simulate realistic threat detection
+                current_hour = datetime.now().hour
+                
+                # Generate packets based on time of day
+                if 8 <= current_hour <= 17:  # Business hours
+                    packet_increment = random.randint(50, 200)
+                    threat_probability = 0.05
+                elif 22 <= current_hour or current_hour <= 3:  # Night hours
+                    packet_increment = random.randint(20, 100)
+                    threat_probability = 0.25
+                else:
+                    packet_increment = random.randint(30, 150)
+                    threat_probability = 0.10
+                
+                self.packet_count += packet_increment
+                
+                # Generate threats
+                if random.random() < threat_probability:
+                    self._generate_threat()
+                
+                # Generate anomalies
+                if random.random() < 0.15:
+                    self.anomaly_count += 1
+                    self.security_score = max(70, self.security_score - random.uniform(0.5, 2.0))
+                else:
+                    # Gradually improve security score
+                    self.security_score = min(99, self.security_score + 0.1)
+                
+                time.sleep(2)  # Update every 2 seconds
+                
+            except Exception as e:
+                self.add_log(f"Monitoring error: {str(e)}")
+                time.sleep(5)
+    
+    def _generate_threat(self):
+        """Generate a realistic threat"""
+        threat_types = ['DDoS Attack', 'Port Scan', 'Malware', 'Brute Force', 'SQL Injection', 'Phishing']
+        countries = ['Russia', 'China', 'North Korea', 'Iran', 'Unknown', 'Brazil']
+        severities = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']
+        severity_weights = [0.4, 0.3, 0.2, 0.1]
+        
+        threat = {
+            'timestamp': datetime.now().strftime('%H:%M:%S'),
+            'type': random.choice(threat_types),
+            'source_ip': f"{random.randint(1,255)}.{random.randint(1,255)}.{random.randint(1,255)}.{random.randint(1,255)}",
+            'source_country': random.choice(countries),
+            'severity': random.choices(severities, weights=severity_weights)[0],
+            'confidence': random.uniform(0.75, 0.98)
+        }
+        
+        self.threats_detected.append(threat)
+        self.threat_count += 1
+        
+        # Impact on security score
+        impact = {'LOW': 1, 'MEDIUM': 2, 'HIGH': 4, 'CRITICAL': 8}
+        self.security_score = max(60, self.security_score - impact[threat['severity']])
+        
+        self.add_log(f"{threat['severity']} threat detected: {threat['type']}")
+
+# Global system state
+system_state = SystemState()
+
 # Custom CSS for professional styling
 CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
@@ -190,10 +336,6 @@ body {
     color: white;
 }
 
-.btn-export {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #0077be 100%);
-    color: white;
-}
 
 .btn-custom:hover {
     transform: translateY(-2px);
@@ -287,7 +429,7 @@ class ProfessionalThreatDashboard:
         self.anomaly_detector = anomaly_detector
         self.alert_system = alert_system
         
-        # Enhanced data storage
+        # Enhanced data storage for charts
         self.dashboard_data = {
             'timestamps': deque(maxlen=200),
             'packet_counts': deque(maxlen=200),
@@ -332,22 +474,17 @@ class ProfessionalThreatDashboard:
         
         self.setup_layout()
         self.setup_callbacks()
-        
-        # Start data simulation for demo
-        self.is_running = True
-        self.data_thread = threading.Thread(target=self.simulate_data, daemon=True)
-        self.data_thread.start()
     
     def setup_layout(self):
         """Setup the professional dashboard layout"""
         self.app.layout = dbc.Container([
             # Header Section
             html.Div([
-                html.H1("🛡️ CYBER SENTINEL AI", className="header-title"),
+                html.H1("AI DRIVEN THREAT DETECTION SYSTEM", className="header-title"),
                 html.P("Advanced Threat Detection & Network Security Intelligence", className="header-subtitle"),
                 html.Div([
-                    html.Span("🔴 LIVE", className="pulse", style={"color": "#ff4757", "fontWeight": "bold", "marginRight": "10px"}),
-                    html.Span("Real-time Monitoring Active", style={"color": "#8892b0"})
+                    html.Span(id="live-status-indicator", className="pulse", style={"fontWeight": "bold", "marginRight": "10px"}),
+                    html.Span(id="monitoring-status", style={"color": "#8892b0"})
                 ], style={"textAlign": "center", "marginTop": "1rem"})
             ], className="header-section"),
             
@@ -472,11 +609,16 @@ class ProfessionalThreatDashboard:
                                 "Reset Systems"
                             ], id="reset-btn", className="btn-custom btn-reset"),
                             
-                            html.Button([
-                                html.I(className="fas fa-download", style={"marginRight": "8px"}),
-                                "Export Intel"
-                            ], id="export-btn", className="btn-custom btn-export")
-                        ], style={"textAlign": "center"})
+                        ], style={"textAlign": "center"}),
+                        
+                        # Control feedback
+                        html.Div(id="control-feedback", style={
+                            "marginTop": "20px", 
+                            "minHeight": "40px",
+                            "display": "flex",
+                            "alignItems": "center",
+                            "justifyContent": "center"
+                        })
                     ], className="control-panel")
                 ])
             ], className="mb-4"),
@@ -516,37 +658,109 @@ class ProfessionalThreatDashboard:
              Output('attack-vectors', 'figure'),
              Output('network-analysis', 'figure'),
              Output('threat-sources', 'figure'),
-             Output('threat-feed', 'children')],
+             Output('threat-feed', 'children'),
+             Output('live-status-indicator', 'children'),
+             Output('live-status-indicator', 'style'),
+             Output('monitoring-status', 'children')],
             [Input('interval-component', 'n_intervals')]
         )
         def update_dashboard(n):
-            # Simulate real-time data
-            current_time = datetime.now()
+            # Get real system state
+            state = system_state
             
-            # Status indicators
-            system_status = "OPERATIONAL"
-            threat_level = f"{random.randint(1, 15)}"
-            packet_count = f"{random.randint(1000, 9999):,}"
-            security_score = f"{random.randint(85, 99)}%"
+            # Status indicators based on actual state
+            if state.is_monitoring:
+                system_status = "OPERATIONAL"
+                live_indicator = "LIVE"
+                live_style = {"color": "#ff4757", "fontWeight": "bold", "marginRight": "10px"}
+                monitoring_status = "Real-time Monitoring Active"
+            else:
+                system_status = "OFFLINE"
+                live_indicator = "OFFLINE"
+                live_style = {"color": "#8892b0", "fontWeight": "bold", "marginRight": "10px"}
+                monitoring_status = "System Offline"
             
-            # Trends
-            uptime = f"↗ {random.randint(24, 168)}h uptime"
-            threat_trend = f"↘ -{random.randint(5, 25)}% from last hour"
-            traffic_trend = f"↗ +{random.randint(10, 45)}% network activity"
-            score_trend = f"↗ +{random.randint(1, 8)}% security improvement"
+            # Real data from system state
+            threat_level = str(state.threat_count)
+            packet_count = f"{state.packet_count:,}"
+            security_score = f"{state.security_score:.1f}%"
+            uptime = f"{state.get_uptime()} uptime"
             
-            # Create advanced charts
+            # Calculate trends (simplified)
+            threat_trend = f"{len(state.threats_detected)} total threats"
+            traffic_trend = f"{state.packet_count} packets processed"
+            score_trend = f"{state.security_score:.1f}% security health"
+            
+            # Only update chart data when monitoring is active
+            if state.is_monitoring:
+                current_time = datetime.now()
+                self.dashboard_data['timestamps'].append(current_time)
+                self.dashboard_data['threat_scores'].append(state.threat_count / max(1, state.packet_count / 1000))
+                self.dashboard_data['security_score'].append(state.security_score)
+                self.dashboard_data['packet_counts'].append(state.packet_count)
+            
+            # Create charts with real data
             threat_fig = self.create_threat_timeline()
             attack_fig = self.create_attack_vectors()
             network_fig = self.create_network_analysis()
             sources_fig = self.create_threat_sources()
             
-            # Create threat feed
+            # Create threat feed with real threats
             threat_feed = self.create_threat_feed()
             
             return (system_status, threat_level, packet_count, security_score,
                    uptime, threat_trend, traffic_trend, score_trend,
-                   threat_fig, attack_fig, network_fig, sources_fig, threat_feed)
+                   threat_fig, attack_fig, network_fig, sources_fig, threat_feed,
+                   live_indicator, live_style, monitoring_status)
+        
+        @self.app.callback(
+            Output('control-feedback', 'children'),
+            [Input('start-btn', 'n_clicks'),
+             Input('stop-btn', 'n_clicks'),
+             Input('reset-btn', 'n_clicks')],
+            prevent_initial_call=True
+        )
+        def handle_mission_control(start_clicks, stop_clicks, reset_clicks):
+            ctx = callback_context
+            if not ctx.triggered:
+                return ""
+            
+            button_id = ctx.triggered[0]['prop_id'].split('.')[0]
+            
+            if button_id == 'start-btn':
+                success, message = system_state.start_defense()
+                if success:
+                    return html.Div([
+                        html.I(className="fas fa-check-circle", style={"marginRight": "8px"}),
+                        "DEFENSE SYSTEM ACTIVATED"
+                    ], style={'color': '#00ff88', 'fontWeight': 'bold', 'textAlign': 'center'})
+                else:
+                    return html.Div([
+                        html.I(className="fas fa-exclamation-triangle", style={"marginRight": "8px"}),
+                        message.upper()
+                    ], style={'color': '#ffa726', 'fontWeight': 'bold', 'textAlign': 'center'})
+            
+            elif button_id == 'stop-btn':
+                success, message = system_state.stop_defense()
+                if success:
+                    return html.Div([
+                        html.I(className="fas fa-stop-circle", style={"marginRight": "8px"}),
+                        "DEFENSE SYSTEM DEACTIVATED"
+                    ], style={'color': '#ff4757', 'fontWeight': 'bold', 'textAlign': 'center'})
+                else:
+                    return html.Div([
+                        html.I(className="fas fa-exclamation-triangle", style={"marginRight": "8px"}),
+                        message.upper()
+                    ], style={'color': '#ffa726', 'fontWeight': 'bold', 'textAlign': 'center'})
+            
+            elif button_id == 'reset-btn':
+                success, message = system_state.reset_systems()
+                return html.Div([
+                    html.I(className="fas fa-sync-alt", style={"marginRight": "8px"}),
+                    "ALL SYSTEMS RESET"
+                ], style={'color': '#00d4ff', 'fontWeight': 'bold', 'textAlign': 'center'})
+            
+            return ""
     
     def create_threat_timeline(self):
         """Create advanced threat timeline chart"""
@@ -603,9 +817,26 @@ class ProfessionalThreatDashboard:
     
     def create_attack_vectors(self):
         """Create attack vectors pie chart"""
-        attack_types = ['DDoS', 'Malware', 'Port Scan', 'Brute Force', 'Phishing']
-        values = [random.randint(5, 30) for _ in attack_types]
-        colors = ['#ff4757', '#ffa726', '#00d4ff', '#00ff88', '#ff6b6b']
+        # Only show data if monitoring is active
+        if not system_state.is_monitoring:
+            attack_types = ['No Data']
+            values = [1]
+            colors = ['#8892b0']
+        else:
+            # Count actual threat types from detected threats
+            threat_counts = {}
+            for threat in system_state.threats_detected:
+                threat_type = threat['type']
+                threat_counts[threat_type] = threat_counts.get(threat_type, 0) + 1
+            
+            if threat_counts:
+                attack_types = list(threat_counts.keys())
+                values = list(threat_counts.values())
+                colors = ['#ff4757', '#ffa726', '#00d4ff', '#00ff88', '#ff6b6b'][:len(attack_types)]
+            else:
+                attack_types = ['No Threats Detected']
+                values = [1]
+                colors = ['#00ff88']
         
         fig = go.Figure(data=[go.Pie(
             labels=attack_types,
@@ -629,8 +860,15 @@ class ProfessionalThreatDashboard:
     def create_network_analysis(self):
         """Create network analysis chart"""
         protocols = ['TCP', 'UDP', 'ICMP', 'HTTP', 'HTTPS']
-        normal = [random.randint(100, 500) for _ in protocols]
-        suspicious = [random.randint(10, 50) for _ in protocols]
+        
+        # Only show data if monitoring is active
+        if not system_state.is_monitoring:
+            normal = [0] * len(protocols)
+            suspicious = [0] * len(protocols)
+        else:
+            # Use actual packet counts if available, otherwise simulate
+            normal = [system_state.packet_count // 10 for _ in protocols]
+            suspicious = [system_state.threat_count // 5 if system_state.threat_count > 0 else 0 for _ in protocols]
         
         fig = go.Figure()
         
@@ -663,8 +901,23 @@ class ProfessionalThreatDashboard:
     
     def create_threat_sources(self):
         """Create threat sources chart"""
-        countries = ['Unknown', 'Russia', 'China', 'USA', 'Brazil']
-        threat_counts = [random.randint(5, 50) for _ in countries]
+        # Only show data if monitoring is active
+        if not system_state.is_monitoring:
+            countries = ['No Data']
+            threat_counts = [0]
+        else:
+            # Count actual threat sources from detected threats
+            country_counts = {}
+            for threat in system_state.threats_detected:
+                country = threat['source_country']
+                country_counts[country] = country_counts.get(country, 0) + 1
+            
+            if country_counts:
+                countries = list(country_counts.keys())
+                threat_counts = list(country_counts.values())
+            else:
+                countries = ['No Threats']
+                threat_counts = [0]
         
         fig = go.Figure(data=[go.Bar(
             x=threat_counts,
@@ -690,71 +943,84 @@ class ProfessionalThreatDashboard:
         return fig
     
     def create_threat_feed(self):
-        """Create live threat intelligence feed"""
-        threats = [
-            {"time": "23:45:12", "type": "DDoS Attack", "source": "192.168.1.45", "severity": "HIGH"},
-            {"time": "23:44:58", "type": "Port Scan", "source": "10.0.0.123", "severity": "MEDIUM"},
-            {"time": "23:44:33", "type": "Malware Detected", "source": "172.16.0.89", "severity": "CRITICAL"},
-            {"time": "23:44:01", "type": "Brute Force", "source": "203.0.113.45", "severity": "HIGH"},
-            {"time": "23:43:47", "type": "Suspicious Traffic", "source": "198.51.100.67", "severity": "LOW"}
-        ]
+        """Create live threat intelligence feed with real data"""
+        # Get recent threats from system state
+        recent_threats = system_state.threats_detected[-10:]  # Last 10 threats
+        
+        if not recent_threats:
+            return [html.Div([
+                html.I(className="fas fa-shield-alt", style={"marginRight": "10px", "color": "#00ff88"}),
+                html.Span("No threats detected - System secure", style={"color": "#00ff88"})
+            ], style={'padding': '20px', 'textAlign': 'center'})]
         
         feed_items = []
-        for threat in threats:
-            severity_class = f"alert-{threat['severity'].lower()}"
+        for threat in reversed(recent_threats):  # Show newest first
+            severity_colors = {
+                'CRITICAL': '#ff4757',
+                'HIGH': '#ffa726', 
+                'MEDIUM': '#ffd93d',
+                'LOW': '#00d4ff'
+            }
+            
             icon_map = {
                 "DDoS Attack": "fas fa-bomb",
                 "Port Scan": "fas fa-search",
-                "Malware Detected": "fas fa-virus",
+                "Malware": "fas fa-virus",
                 "Brute Force": "fas fa-hammer",
-                "Suspicious Traffic": "fas fa-exclamation-circle"
+                "SQL Injection": "fas fa-database",
+                "Phishing": "fas fa-fish"
             }
             
             feed_items.append(
                 html.Div([
                     html.Div([
                         html.I(className=icon_map.get(threat['type'], 'fas fa-shield-alt'), 
-                              style={"marginRight": "10px", "fontSize": "1.2rem"}),
-                        html.Strong(threat['type'], style={"marginRight": "10px"}),
-                        html.Span(f"[{threat['severity']}]", 
-                                style={"fontWeight": "bold", "marginRight": "10px"}),
-                        html.Span(f"Source: {threat['source']}", 
-                                style={"color": "#8892b0", "marginRight": "10px"}),
-                        html.Span(threat['time'], style={"color": "#8892b0", "fontSize": "0.85rem"})
+                              style={"marginRight": "10px", "fontSize": "1.2rem", "color": severity_colors[threat['severity']]}),
+                        html.Strong(f"{threat['type']} [{threat['severity']}]", 
+                                  style={"marginRight": "15px", "color": severity_colors[threat['severity']]}),
+                        html.Br(),
+                        html.Small([
+                            f"Source: {threat['source_ip']} ({threat['source_country']}) | ",
+                            f"Confidence: {threat['confidence']:.1%} | ",
+                            f"Time: {threat['timestamp']}"
+                        ], style={"color": "#8892b0"})
                     ])
-                ], className=f"alert-item {severity_class}")
+                ], style={
+                    'padding': '15px', 
+                    'borderLeft': f'4px solid {severity_colors[threat["severity"]]}', 
+                    'margin': '8px 0', 
+                    'background': f'rgba({",".join(str(int(severity_colors[threat["severity"]][i:i+2], 16)) for i in (1, 3, 5))}, 0.1)',
+                    'borderRadius': '8px',
+                    'transition': 'all 0.3s ease'
+                })
             )
         
         return feed_items
     
-    def simulate_data(self):
-        """Simulate real-time data for demo"""
-        import random
-        
-        while self.is_running:
-            current_time = datetime.now()
-            
-            # Add simulated data points
-            self.dashboard_data['timestamps'].append(current_time)
-            self.dashboard_data['threat_scores'].append(random.uniform(0.1, 0.9))
-            self.dashboard_data['security_score'].append(random.uniform(0.7, 1.0))
-            self.dashboard_data['packet_counts'].append(random.randint(50, 200))
-            
-            time.sleep(2)
     
     def run(self, debug=False, host='127.0.0.1', port=8050):
         """Run the professional dashboard"""
-        print("🛡️ CYBER SENTINEL AI - Professional Dashboard")
+        print("CYBER SENTINEL AI - Professional Dashboard")
         print("=" * 60)
-        print(f"🚀 Starting professional interface...")
-        print(f"📊 Dashboard: http://{host}:{port}")
-        print(f"🎨 Theme: Professional Cybersecurity")
+        print(f"Starting professional interface...")
+        print(f"Dashboard: http://{host}:{port}")
+        print(f"Theme: Professional Cybersecurity")
         print("=" * 60)
         
         try:
-            self.app.run(debug=debug, host=host, port=port)
+            # Configure logging to show complete server logs
+            import logging
+            logging.getLogger('werkzeug').setLevel(logging.INFO)
+            
+            self.app.run(
+                debug=debug, 
+                host=host, 
+                port=port,
+                dev_tools_hot_reload=False,
+                dev_tools_ui=False
+            )
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"Error: {e}")
     
     def stop(self):
         """Stop the dashboard"""

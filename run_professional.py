@@ -30,20 +30,20 @@ def print_banner():
     ║           ███████║███████╗██║ ╚████║   ██║   ██║██║ ╚████║   ║
     ║           ╚══════╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝╚═╝  ╚═══╝   ║
     ║                                                              ║
-    ║                    🛡️  AI THREAT DETECTION  🛡️                ║
+    ║                     AI THREAT DETECTION                      ║
     ║                                                              ║
     ╚══════════════════════════════════════════════════════════════╝
     
-    🔥 PROFESSIONAL CYBERSECURITY DASHBOARD
-    ⚡ Real-time AI-Powered Threat Intelligence
-    🎯 Advanced Network Security Monitoring
+    PROFESSIONAL CYBERSECURITY DASHBOARD
+    Real-time AI-Powered Threat Intelligence
+    Advanced Network Security Monitoring
     
     """
     print(banner)
 
 def install_minimal_requirements():
     """Install minimal requirements for professional dashboard"""
-    print("🔧 Installing professional dashboard requirements...")
+    print("Installing professional dashboard requirements...")
     
     try:
         # Essential packages for the professional dashboard
@@ -56,28 +56,28 @@ def install_minimal_requirements():
         ]
         
         for package in packages:
-            print(f"   📦 Installing {package}...")
+            print(f"   Installing {package}...")
             subprocess.check_call([
                 sys.executable, "-m", "pip", "install", package, "--quiet"
             ])
         
-        print("   ✅ Professional dashboard ready!")
+        print("   Professional dashboard ready!")
         return True
         
     except subprocess.CalledProcessError as e:
-        print(f"   ❌ Installation failed: {e}")
+        print(f"   Installation failed: {e}")
         return False
 
 def check_system():
     """Check system requirements"""
-    print("🔍 System Check:")
+    print("System Check:")
     
     # Check Python version
     python_version = sys.version_info
     if python_version >= (3, 7):
-        print(f"   ✅ Python {python_version.major}.{python_version.minor}.{python_version.micro}")
+        print(f"   Python {python_version.major}.{python_version.minor}.{python_version.micro}")
     else:
-        print(f"   ❌ Python {python_version.major}.{python_version.minor} (Requires 3.7+)")
+        print(f"   Python {python_version.major}.{python_version.minor} (Requires 3.7+)")
         return False
     
     # Check if we can import basic modules
@@ -85,30 +85,30 @@ def check_system():
         import json
         import threading
         import datetime
-        print("   ✅ Core modules available")
+        print("   Core modules available")
     except ImportError as e:
-        print(f"   ❌ Missing core module: {e}")
+        print(f"   Missing core module: {e}")
         return False
     
     return True
 
 def launch_professional_dashboard():
     """Launch the professional dashboard"""
-    print("\n🚀 LAUNCHING CYBER SENTINEL AI")
+    print("\nLAUNCHING CYBER SENTINEL AI")
     print("=" * 60)
     
     try:
         # Import and run professional dashboard
         from professional_dashboard import ProfessionalThreatDashboard
         
-        print("🎨 Loading professional interface...")
+        print("Loading professional interface...")
         dashboard = ProfessionalThreatDashboard()
         
-        print("🌐 Starting web server...")
-        print("📊 Dashboard URL: http://localhost:8050")
-        print("🔥 Professional Theme: ACTIVATED")
-        print("⚡ Real-time Updates: ENABLED")
-        print("\n🎯 Opening dashboard in browser...")
+        print("Starting web server...")
+        print("Dashboard URL: http://localhost:8050")
+        print("Professional Theme: ACTIVATED")
+        print("Real-time Updates: ENABLED")
+        print("\nOpening dashboard in browser...")
         
         # Open browser after a short delay
         def open_browser():
@@ -123,22 +123,22 @@ def launch_professional_dashboard():
         browser_thread.start()
         
         print("\n" + "="*60)
-        print("🛡️  CYBER SENTINEL AI IS NOW ACTIVE")
-        print("🔍 Monitoring for threats...")
-        print("💻 Press Ctrl+C to stop")
+        print("CYBER SENTINEL AI IS NOW ACTIVE")
+        print("Monitoring for threats...")
+        print("Press Ctrl+C to stop")
         print("="*60 + "\n")
         
         # Run the dashboard
         dashboard.run(debug=False, host='127.0.0.1', port=8050)
         
     except KeyboardInterrupt:
-        print("\n\n🛑 CYBER SENTINEL AI SHUTDOWN")
-        print("👋 Thank you for using our professional security platform")
+        print("\n\nCYBER SENTINEL AI SHUTDOWN")
+        print("Thank you for using our professional security platform")
     except ImportError as e:
-        print(f"\n❌ Import Error: {e}")
-        print("💡 Try running: pip install dash plotly pandas numpy")
+        print(f"\nImport Error: {e}")
+        print("Try running: pip install dash plotly pandas numpy")
     except Exception as e:
-        print(f"\n❌ Unexpected Error: {e}")
+        print(f"\nUnexpected Error: {e}")
 
 def main():
     """Main launcher function"""
@@ -148,18 +148,18 @@ def main():
     
     # System checks
     if not check_system():
-        print("\n❌ System requirements not met")
+        print("\nSystem requirements not met")
         input("Press Enter to exit...")
         return
     
     # Install requirements
     if not install_minimal_requirements():
-        print("\n❌ Failed to install requirements")
+        print("\nFailed to install requirements")
         input("Press Enter to exit...")
         return
     
     print("\n" + "="*60)
-    print("🎯 SYSTEM READY - LAUNCHING PROFESSIONAL INTERFACE")
+    print("SYSTEM READY - LAUNCHING PROFESSIONAL INTERFACE")
     print("="*60)
     
     # Launch dashboard

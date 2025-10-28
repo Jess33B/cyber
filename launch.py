@@ -38,11 +38,11 @@ def install_requirements():
             print(f"Installing {package}...")
             subprocess.check_call([sys.executable, "-m", "pip", "install", package])
         
-        print("✅ All packages installed successfully!")
+        print("All packages installed successfully!")
         return True
         
     except subprocess.CalledProcessError as e:
-        print(f"❌ Error installing packages: {e}")
+        print(f"Error installing packages: {e}")
         return False
 
 def check_admin_privileges():
@@ -55,25 +55,25 @@ def check_admin_privileges():
 
 def main():
     """Main launcher function"""
-    print("🛡️ AI Threat Detection System Launcher")
+    print("AI Threat Detection System Launcher")
     print("=" * 50)
     
     # Check admin privileges
     if not check_admin_privileges():
-        print("⚠️  WARNING: Not running as administrator!")
+        print("WARNING: Not running as administrator!")
         print("   Network packet capture may not work properly.")
         print("   For full functionality, run as administrator.")
         print()
     
     # Install requirements
     if not install_requirements():
-        print("❌ Failed to install requirements. Exiting.")
+        print("Failed to install requirements. Exiting.")
         input("Press Enter to exit...")
         return
     
-    print("\n🚀 Starting AI Threat Detection System...")
-    print("📊 Dashboard will be available at: http://localhost:8050")
-    print("🔍 Press Ctrl+C to stop the system")
+    print("\nStarting AI Threat Detection System...")
+    print("Dashboard will be available at: http://localhost:8050")
+    print("Press Ctrl+C to stop the system")
     print("=" * 50)
     
     # Import and run the main system
@@ -82,12 +82,12 @@ def main():
         system = ThreatDetectionSystem()
         system.run()
     except KeyboardInterrupt:
-        print("\n👋 System stopped by user")
+        print("\nSystem stopped by user")
     except ImportError as e:
-        print(f"❌ Import error: {e}")
+        print(f"Import error: {e}")
         print("Please ensure all files are in the correct directory")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
     
     input("\nPress Enter to exit...")
 

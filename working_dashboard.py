@@ -265,7 +265,7 @@ app.index_string = f'''
 app.layout = dbc.Container([
     # Header
     html.Div([
-        html.H1("🛡️ CYBER SENTINEL AI", style={'textAlign': 'center', 'color': '#00d4ff', 'marginBottom': '10px'}),
+        html.H1("CYBER SENTINEL AI", style={'textAlign': 'center', 'color': '#00d4ff', 'marginBottom': '10px'}),
         html.P("Advanced Threat Detection & Network Security Intelligence", style={'textAlign': 'center', 'color': '#8892b0'}),
         html.Div(id="live-indicator", style={'textAlign': 'center', 'marginTop': '10px'})
     ], style={'background': '#1a1f2e', 'padding': '2rem', 'borderRadius': '16px', 'marginBottom': '2rem'}),
@@ -316,11 +316,11 @@ app.layout = dbc.Container([
     dbc.Row([
         dbc.Col([
             html.Div([
-                html.H4("🎮 MISSION CONTROL", style={'marginBottom': '20px'}),
+                html.H4("MISSION CONTROL", style={'marginBottom': '20px'}),
                 html.Div([
-                    html.Button("▶️ START MONITORING", id="start-btn", className="btn-custom btn-start"),
-                    html.Button("⏹️ STOP MONITORING", id="stop-btn", className="btn-custom btn-stop"),
-                    html.Button("🔄 RESET STATS", id="reset-btn", className="btn-custom btn-reset"),
+                    html.Button("START MONITORING", id="start-btn", className="btn-custom btn-start"),
+                    html.Button("STOP MONITORING", id="stop-btn", className="btn-custom btn-stop"),
+                    html.Button("RESET STATS", id="reset-btn", className="btn-custom btn-reset"),
                 ], style={'textAlign': 'center'}),
                 html.Div(id="control-feedback", style={'marginTop': '15px', 'textAlign': 'center'})
             ], style={'background': '#242b3d', 'padding': '20px', 'borderRadius': '16px'})
@@ -331,7 +331,7 @@ app.layout = dbc.Container([
     dbc.Row([
         dbc.Col([
             html.Div([
-                html.H4("🚨 LIVE THREAT FEED"),
+                html.H4("LIVE THREAT FEED"),
                 html.Div(id="threat-feed")
             ], style={'background': '#242b3d', 'padding': '20px', 'borderRadius': '16px'})
         ])
@@ -362,11 +362,11 @@ def update_dashboard(n):
     if status['is_monitoring']:
         sys_status = "OPERATIONAL"
         sys_class = "status-active"
-        live_indicator = html.Span("🔴 LIVE MONITORING", style={'color': '#ff4757', 'fontWeight': 'bold'})
+        live_indicator = html.Span("LIVE MONITORING", style={'color': '#ff4757', 'fontWeight': 'bold'})
     else:
         sys_status = "OFFLINE"
         sys_class = "status-inactive"
-        live_indicator = html.Span("⚫ SYSTEM OFFLINE", style={'color': '#8892b0'})
+        live_indicator = html.Span("SYSTEM OFFLINE", style={'color': '#8892b0'})
     
     # Create timeline chart
     timeline_fig = go.Figure()
@@ -454,25 +454,25 @@ def handle_controls(start_clicks, stop_clicks, reset_clicks):
     
     if button_id == 'start-btn':
         if threat_system.start_monitoring():
-            return html.Div("✅ MONITORING STARTED", style={'color': '#00ff88', 'fontWeight': 'bold'})
+            return html.Div("MONITORING STARTED", style={'color': '#00ff88', 'fontWeight': 'bold'})
         else:
-            return html.Div("⚠️ ALREADY MONITORING", style={'color': '#ffa726', 'fontWeight': 'bold'})
+            return html.Div("ALREADY MONITORING", style={'color': '#ffa726', 'fontWeight': 'bold'})
     
     elif button_id == 'stop-btn':
         if threat_system.stop_monitoring():
-            return html.Div("🛑 MONITORING STOPPED", style={'color': '#ff4757', 'fontWeight': 'bold'})
+            return html.Div("MONITORING STOPPED", style={'color': '#ff4757', 'fontWeight': 'bold'})
         else:
-            return html.Div("⚠️ NOT MONITORING", style={'color': '#ffa726', 'fontWeight': 'bold'})
+            return html.Div("NOT MONITORING", style={'color': '#ffa726', 'fontWeight': 'bold'})
     
     elif button_id == 'reset-btn':
         threat_system.reset_stats()
-        return html.Div("🔄 STATS RESET", style={'color': '#00d4ff', 'fontWeight': 'bold'})
+        return html.Div("STATS RESET", style={'color': '#00d4ff', 'fontWeight': 'bold'})
     
     return ""
 
 if __name__ == "__main__":
-    print("🛡️ CYBER SENTINEL AI - Working Dashboard")
-    print("📊 Dashboard: http://localhost:8051")
-    print("🎮 Mission Control: FUNCTIONAL")
-    print("📈 Data: REALISTIC PATTERNS")
+    print("CYBER SENTINEL AI - Working Dashboard")
+    print("Dashboard: http://localhost:8051")
+    print("Mission Control: FUNCTIONAL")
+    print("Data: REALISTIC PATTERNS")
     app.run(debug=False, host='127.0.0.1', port=8051)

@@ -240,25 +240,25 @@ class ThreatDetectionSystem:
     def display_system_info(self):
         """Display system information and status"""
         print("\n" + "="*60)
-        print("🛡️  AI THREAT DETECTION SYSTEM")
+        print("AI THREAT DETECTION SYSTEM")
         print("="*60)
-        print(f"📊 Dashboard: http://{self.config.DASHBOARD_HOST}:{self.config.DASHBOARD_PORT}")
-        print(f"📝 Logs: {self.config.LOG_FILE}")
-        print(f"🔧 Config: {self.config.__class__.__name__}")
+        print(f"Dashboard: http://{self.config.DASHBOARD_HOST}:{self.config.DASHBOARD_PORT}")
+        print(f"Logs: {self.config.LOG_FILE}")
+        print(f"Config: {self.config.__class__.__name__}")
         print("="*60)
         
         # Display network interfaces
         interfaces = self.network_analyzer.get_network_interfaces()
         if interfaces:
-            print("🌐 Available Network Interfaces:")
+            print("Available Network Interfaces:")
             for interface in interfaces[:3]:  # Show first 3
                 print(f"   • {interface['name']}: {interface['ip']}")
         
-        print("\n🚀 System Status: ACTIVE")
-        print("📡 Network Monitoring: ENABLED")
-        print("🤖 ML Threat Detection: ENABLED")
-        print("🔍 Anomaly Detection: ENABLED")
-        print("🚨 Alert System: ENABLED")
+        print("\nSystem Status: ACTIVE")
+        print("Network Monitoring: ENABLED")
+        print("ML Threat Detection: ENABLED")
+        print("Anomaly Detection: ENABLED")
+        print("Alert System: ENABLED")
         print("\nPress Ctrl+C to stop the system")
         print("="*60 + "\n")
     
@@ -274,7 +274,7 @@ class ThreatDetectionSystem:
 
 def main():
     """Main entry point"""
-    print("🛡️ AI Threat Detection System")
+    print("AI Threat Detection System")
     print("Initializing system components...")
     
     try:
@@ -283,7 +283,7 @@ def main():
         system.run()
         
     except Exception as e:
-        print(f"❌ Fatal error: {e}")
+        print(f"Fatal error: {e}")
         logging.error(f"Fatal error in main: {e}")
         sys.exit(1)
 

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2025-10-27T14:26:35.193650",
+  "system_status": {
+    "is_monitoring": false,
+    "uptime": "0h 0m",
+    "packet_count": 0,
+    "threat_count": 0,
+    "anomaly_count": 0,
+    "security_score": 95.0
+  },
+  "threats_detected": [],
+  "system_logs": [
+    {
+      "timestamp": "14:26:34",
+      "message": "\ud83d\udd04 All systems reset"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "timestamp": "2025-10-27T14:36:28.878727",
+  "system_status": {
+    "is_monitoring": false,
+    "uptime": "0h 5m",
+    "packet_count": 17276,
+    "threat_count": 4,
+    "anomaly_count": 29,
+    "security_score": 70
+  },
+  "threats_detected": [
+    {
+      "timestamp": "14:32:19",
+      "type": "SQL Injection",
+      "source_ip": "207.106.73.226",
+      "source_country": "Russia",
+      "severity": "MEDIUM",
+      "confidence": 0.7797695773119827
+    },
+    {
+      "timestamp": "14:32:59",
+      "type": "Port Scan",
+      "source_ip": "15.168.103.228",
+      "source_country": "Russia",
+      "severity": "HIGH",
+      "confidence": 0.9282940741796963
+    },
+    {
+      "timestamp": "14:34:57",
+      "type": "Port Scan",
+      "source_ip": "111.35.6.134",
+      "source_country": "North Korea",
+      "severity": "LOW",
+      "confidence": 0.803843943519393
+    },
+    {
+      "timestamp": "14:35:13",
+      "type": "SQL Injection",
+      "source_ip": "201.66.81.27",
+      "source_country": "North Korea",
+      "severity": "MEDIUM",
+      "confidence": 0.8394992890406096
+    }
+  ],
+  "system_logs": [
+    {
+      "timestamp": "14:31:02",
+      "message": "\ud83d\udee1\ufe0f Defense system activated"
+    },
+    {
+      "timestamp": "14:31:13",
+      "message": "\ud83d\udce5 Intelligence exported to threat_intel_20251027_143113.json"
+    },
+    {
+      "timestamp": "14:31:16",
+      "message": "\ud83d\uded1 Defense system deactivated"
+    },
+    {
+      "timestamp": "14:31:21",
+      "message": "\ud83d\udee1\ufe0f Defense system activated"
+    },
+    {
+      "timestamp": "14:32:19",
+      "message": "\ud83d\udea8 MEDIUM threat detected: SQL Injection"
+    },
+    {
+      "timestamp": "14:32:59",
+      "message": "\ud83d\udea8 HIGH threat detected: Port Scan"
+    },
+    {
+      "timestamp": "14:34:57",
+      "message": "\ud83d\udea8 LOW threat detected: Port Scan"
+    },
+    {
+      "timestamp": "14:35:13",
+      "message": "\ud83d\udea8 MEDIUM threat detected: SQL Injection"
+    },
+    {
+      "timestamp": "14:35:49",
+      "message": "\ud83d\uded1 Defense system deactivated"
+    }
+  ]
+}

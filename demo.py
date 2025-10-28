@@ -162,14 +162,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
 </head>
 <body>
     <div class="header">
-        <h1>🛡️ AI Threat Detection System</h1>
+        <h1>AI Threat Detection System</h1>
         <p>Real-time Network Security Monitoring (Demo Mode)</p>
     </div>
     
     <div class="stats-grid">
         <div class="stat-card">
             <h3>System Status</h3>
-            <div class="stat-number status-active" id="status">🟢 ACTIVE</div>
+            <div class="stat-number status-active" id="status">ACTIVE</div>
             <p>Monitoring Network</p>
         </div>
         <div class="stat-card">
@@ -190,20 +190,20 @@ class DashboardHandler(BaseHTTPRequestHandler):
     </div>
     
     <div class="controls">
-        <button class="btn-success" onclick="startSystem()">▶️ Start Monitoring</button>
-        <button class="btn-danger" onclick="stopSystem()">⏹️ Stop Monitoring</button>
+        <button class="btn-success" onclick="startSystem()">Start Monitoring</button>
+        <button class="btn-danger" onclick="stopSystem()">Stop Monitoring</button>
     </div>
     
     <div class="threats-panel">
-        <h3>🚨 Recent Threats</h3>
+        <h3>Recent Threats</h3>
         <div id="threats-list">
             <p>No threats detected yet...</p>
         </div>
     </div>
     
     <div class="refresh-info">
-        <p>🔄 Dashboard updates automatically every 3 seconds</p>
-        <p>💡 This is a demo version with simulated data</p>
+        <p>Dashboard updates automatically every 3 seconds</p>
+        <p>This is a demo version with simulated data</p>
     </div>
     
     <script>
@@ -235,13 +235,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
         
         function startSystem() {
             isRunning = true;
-            document.getElementById('status').innerHTML = '🟢 ACTIVE';
+            document.getElementById('status').innerHTML = 'ACTIVE';
             console.log('System started');
         }
         
         function stopSystem() {
             isRunning = false;
-            document.getElementById('status').innerHTML = '🔴 STOPPED';
+            document.getElementById('status').innerHTML = 'STOPPED';
             console.log('System stopped');
         }
         
@@ -279,9 +279,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
 def run_demo():
     """Run the demo version"""
-    print("🛡️ AI Threat Detection System - Demo Mode")
+    print("AI Threat Detection System - Demo Mode")
     print("=" * 50)
-    print("🚀 Starting demo server...")
+    print("Starting demo server...")
     
     # Create detector
     detector = DemoThreatDetector()
@@ -293,9 +293,9 @@ def run_demo():
     # Start web server
     try:
         server = HTTPServer(('localhost', 8080), DashboardHandler)
-        print("✅ Demo server started successfully!")
-        print("📊 Dashboard: http://localhost:8080")
-        print("🔍 Press Ctrl+C to stop")
+        print("Demo server started successfully!")
+        print("Dashboard: http://localhost:8080")
+        print("Press Ctrl+C to stop")
         print("=" * 50)
         
         # Open browser
@@ -307,10 +307,10 @@ def run_demo():
         server.serve_forever()
         
     except KeyboardInterrupt:
-        print("\n👋 Demo stopped by user")
+        print("\nDemo stopped by user")
         detector.stop()
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
 
 if __name__ == "__main__":
     run_demo()

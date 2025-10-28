@@ -46,7 +46,7 @@ class ThreatDetectionDashboard:
             # Header
             dbc.Row([
                 dbc.Col([
-                    html.H1("🛡️ AI Threat Detection System", className="text-center mb-4"),
+                    html.H1("AI Threat Detection System", className="text-center mb-4"),
                     html.Hr()
                 ])
             ]),
@@ -201,7 +201,7 @@ class ThreatDetectionDashboard:
                 alert_summary = self.alert_system.get_alert_summary()
                 
                 # Status indicators
-                system_status = "🟢 ACTIVE" if self.network_analyzer.is_monitoring else "🔴 INACTIVE"
+                system_status = "ACTIVE" if self.network_analyzer.is_monitoring else "INACTIVE"
                 threat_count = alert_summary.get('alert_counts', {}).get('high', 0) + alert_summary.get('alert_counts', {}).get('critical', 0)
                 packet_count = traffic_stats.get('total_packets', 0)
                 anomaly_count = alert_summary.get('alert_counts', {}).get('medium', 0) + alert_summary.get('alert_counts', {}).get('low', 0)
@@ -221,7 +221,7 @@ class ThreatDetectionDashboard:
             except Exception as e:
                 # Return default values on error
                 empty_fig = go.Figure()
-                return "🔴 ERROR", 0, 0, 0, empty_fig, empty_fig, empty_fig, empty_fig, html.Div("Error loading data")
+                return "ERROR", 0, 0, 0, empty_fig, empty_fig, empty_fig, empty_fig, html.Div("Error loading data")
         
         @self.app.callback(
             Output('dashboard-store', 'data'),

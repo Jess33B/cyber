@@ -167,7 +167,7 @@ class AlertSystem:
                 
                 # Create alert panel
                 alert_text = Text()
-                alert_text.append(f"🚨 {alert['title']}\n", style=f"bold {color}")
+                alert_text.append(f"{alert['title']}\n", style=f"bold {color}")
                 alert_text.append(f"{alert['description']}\n", style=color)
                 alert_text.append(f"Time: {alert['timestamp'].strftime('%Y-%m-%d %H:%M:%S')}\n", style="dim")
                 
